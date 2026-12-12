@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="414.0" prefWidth="587.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.conveyer_.Controller">
+<VBox prefHeight="432.0" prefWidth="587.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.conveyer_.Controller">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
@@ -32,7 +32,7 @@
                      <Insets top="10.0" />
                   </VBox.margin>
                   </Button>
-               <Button onAction="#goToStatistics" prefHeight="30.0" prefWidth="163.0" text="Статистика">
+               <Button onAction="#onValidBtnClk" prefHeight="30.0" prefWidth="163.0" text="Проверить на валидность">
                   <font>
                      <Font size="14.0" />
                   </font>
@@ -40,15 +40,8 @@
                      <Insets top="10.0" />
                   </VBox.margin>
                </Button>
-               <Button onAction="#saveStatistics" prefHeight="31.0" prefWidth="163.0" text="Сохранить статистику">
-                  <font>
-                     <Font size="14.0" />
-                  </font>
-                  <VBox.margin>
-                     <Insets top="10.0" />
-                  </VBox.margin>
-               </Button>
-               <Label fx:id="ChangesSavedLbl" text="Изменения сохранены" visible="false">
+
+               <Label fx:id="ValidLbl" text="hdgh" visible="true">
                   <font>
                      <Font size="14.0" />
                   </font>
@@ -63,7 +56,7 @@
                   <Insets right="10.0" />
                </opaqueInsets>
             </Label>
-            <TextArea fx:id="dataTxtArea" editable="true" prefHeight="160.0" prefWidth="263.0" wrapText="true">
+            <TextArea fx:id="dataTxtArea" editable="true" text="1 2 2" prefHeight="160.0" prefWidth="263.0" wrapText="true">
                <font>
                   <Font size="14.0" />
                </font>
@@ -114,6 +107,14 @@
                   <Insets top="10.0" />
                </VBox.margin>
             </HBox>
+            <Button onAction="#onStatistics23BtnClk" text="Статистика">
+               <font>
+                  <Font size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </Button>
 
                <VBox.margin>
                   <Insets left="-10.0" />
@@ -124,7 +125,7 @@
          </VBox>
       </Tab>
       <Tab text="Вар.5">
-         <VBox>
+         <VBox prefHeight="311.0" prefWidth="547.0">
             <Label prefHeight="58.0" prefWidth="496.0" text="Возвращает числа, встречающиеся в списке n или более раз (по одному разу в результате)." textAlignment="CENTER" wrapText="true">
                <font>
                   <Font size="14.0" />
@@ -140,7 +141,7 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="n5TxtField" prefHeight="30.0" prefWidth="52.0" text="2">
+                  <TextField fx:id="n5TxtField" prefHeight="30.0" prefWidth="52.0" text="1">
                      <font>
                         <Font size="14.0" />
                      </font>
@@ -175,6 +176,14 @@
                   <Insets top="10.0" />
                </VBox.margin>
             </HBox>
+            <Button onAction="#onStatistics5BtnClk" text="Статистика">
+               <font>
+                  <Font size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </Button>
 
             <VBox.margin>
                <Insets left="-10.0" />

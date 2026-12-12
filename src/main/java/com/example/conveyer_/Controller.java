@@ -1,25 +1,26 @@
 package com.example.conveyer_;
 
-import com.example.conveyer_.core.DataProcessor;
-import com.example.conveyer_.core.FileUtils;
-import javafx.event.ActionEvent;
+import com.example.conveyer_.core.*;
+import com.example.conveyer_.core.ObserverModule.*;
+
+import com.example.conveyer_.core.TransformModule.Variant23Executer;
+import com.example.conveyer_.core.TransformModule.Variant5Executer;
+import com.example.conveyer_.core.ValidatorModule.IValidable;
+import com.example.conveyer_.core.ValidatorModule.RangeValidator;
+import com.example.conveyer_.core.ValidatorModule.TypeValidator;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.paint.Paint;
-import javafx.scene.paint.Color;
-import javafx.stage.FileChooser;
-import javafx.stage.Stage;
 
-import java.util.HashMap;
+import javafx.scene.paint.Color;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Controller {
-    HashMap<Integer, Integer> clickCounts;
+
+
     @FXML
     private TextArea dataTxtArea;
     @FXML
@@ -29,76 +30,131 @@ public class Controller {
     @FXML
     private TextField n5TxtField;
     @FXML
-    private Label ChangesSavedLbl;
+    private Label ValidLbl;
+    Variant23Executer variant23Executer;
+    Variant5Executer variant5Executer;
+    Subject dataStore23;
+    Subject dataStore5;
     String[] data_str_array;
     @FXML
     public void initialize()
     {
-        clickCounts = FileUtils.ExcelReadStatistics();
-
+        dataStore23 = new DataStore23();
+        dataStore5 = new DataStore5();
+        variant23Executer = new Variant23Executer((DataStore23) dataStore23);
+        variant5Executer = new Variant5Executer((DataStore5) dataStore5);
+        List<Subject> dataStores = new ArrayList<>();
+        dataStores.add(dataStore23);
+        dataStores.add(dataStore5);
+        for (int i=0;i<dataStores.size();i++)
+        {
+            dataStores.get(i).setData(new ArrayList<>(List.of(1,2,2)));
+        }
+        dataStore5.setN(1);
+        for (int i=0;i<dataStores.size();i++)
+        {
+            dataStores.get(i).notifyObservers();
+        }
+        dataTxtArea.textProperty().addListener((obs, oldText, newText) ->
+        {
+            data_str_array = dataTxtArea.getText().split("\\s+");
+            List<Integer> data_int_array = TypeParser.ToIntList(data_str_array);
+            for (int i=0;i<dataStores.size();i++)
+            {
+                dataStores.get(i).setData(data_int_array);
+                dataStores.get(i).notifyObservers();
+            }
+        });
+        n5TxtField.textProperty().addListener((obs, oldText, newText) ->
+        {
+            Integer n_int = Integer.parseInt(n5TxtField.getText());
+            dataStore5.setN(n_int);
+            dataStore5.notifyObservers();
+        });
     }
     @FXML
     protected void onLoadBtnClk()
     {
-        dataTxtArea.setText("");
-        String[] linesFromFile;
-        linesFromFile = FileUtils.LoadFile(dataTxtArea);
-        for (String line : linesFromFile)
-            dataTxtArea.setText(dataTxtArea.getText()+" "+line);
 
     }
     @FXML
     protected void onLoadExcelBtnClk()
     {
-        dataTxtArea.setText("");
-        dataTxtArea.setText(FileUtils.ExcelReadRows(dataTxtArea));
+
+    }
+    @FXML
+    protected void onValidBtnClk()
+    {
+        List<IValidable> validators = new ArrayList<>();
+        validators.add(new TypeValidator());
+        validators.add(new RangeValidator());
+        data_str_array = dataTxtArea.getText().split("\\s+");
+        boolean isValid = validators.get(0).validate(data_str_array);
+        for (int i=1;i<validators.size();i++)
+        {
+            isValid = isValid && validators.get(i).validate(data_str_array);
+        }
+        if (isValid)
+        {
+            ValidLbl.setText("Данные валидны");
+            ValidLbl.setVisible(true);
+            Color textColor = (Color) ValidLbl.getTextFill();
+            if (textColor==Color.BLACK)
+            {
+                ValidLbl.setTextFill(Color.VIOLET);
+            }
+            else
+            {
+                ValidLbl.setTextFill(Color.BLACK);
+            }
+
+        }
+
+        else
+        {
+            ValidLbl.setText("Данные не валидны");
+            ValidLbl.setVisible(true);
+            Color textColor = (Color) ValidLbl.getTextFill();
+            if (textColor==Color.BLACK)
+            {
+                ValidLbl.setTextFill(Color.VIOLET);
+            }
+            else
+            {
+                ValidLbl.setTextFill(Color.BLACK);
+            }
+        }
+
     }
     @FXML
     protected void onOperate23BtnClk()
     {
-        data_str_array = dataTxtArea.getText().split("\\s+");
-        String resultStr = DataProcessor.ProcessPipelineVariant23(data_str_array);
+        String resultStr = variant23Executer.ProcessPipeline();
         result23TxtField.setText(resultStr);
-        clickCounts.put(23, clickCounts.get(23) + 1);
+        List<Integer> resultList = variant23Executer.getResultList();
+        dataStore23.setResult(resultList);
+
     }
     @FXML
     protected void onOperate5BtnClk()
     {
-        data_str_array = dataTxtArea.getText().split("\\s+");
-        int m = Integer.parseInt(n5TxtField.getText());
-        String resultStr = DataProcessor.ProcessPipelineVariant5(data_str_array, m);
+        String resultStr = variant5Executer.ProcessPipeline();
         result5TxtField.setText(resultStr);
-        clickCounts.put(5, clickCounts.get(5) + 1);
-    }
-
-    @FXML
-    public void goToStatistics(ActionEvent e) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/conveyer_/Statistics.fxml"));
-        Parent root = loader.load();
-        StatisticsController secondController = loader.getController();
-        secondController.setMyData(clickCounts);
-        switchScene(e, root,"Статистика");
-
-
-    }
-    private void switchScene(ActionEvent e, Parent root, String title)
-    {
-        Stage stage = (Stage) ((Button) e.getSource()).getScene().getWindow();
-        stage.setTitle(title);
-        stage.setScene(new Scene(root, 650, 481));
+        List<Integer> resultList = variant5Executer.ProcessVariant();
+        dataStore23.setResult(resultList);
     }
     @FXML
-    public void saveStatistics()
+    protected void onStatistics5BtnClk()
     {
-        FileUtils.ExcelWriteStatistics(clickCounts, dataTxtArea);
-        //подтверждение сохранения
-        ChangesSavedLbl.setVisible(true);
-        Paint curPaint = ChangesSavedLbl.getTextFill();
-        Color curColor = (Color) curPaint;
-        if (curColor==Color.GREEN)
-        ChangesSavedLbl.setTextFill(Color.BLUE);
-        else
-            ChangesSavedLbl.setTextFill(Color.GREEN);
+        //переход на окно статистики для 5 варианта
     }
+    @FXML
+    protected void onStatistics23BtnClk()
+    {
+        //переход на окно статистики для 23 варианта
+    }
+
+
+
 
 }
