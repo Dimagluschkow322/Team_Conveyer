@@ -9,12 +9,17 @@ import com.example.conveyer_.core.ValidatorModule.IValidable;
 import com.example.conveyer_.core.ValidatorModule.RangeValidator;
 import com.example.conveyer_.core.ValidatorModule.TypeValidator;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
 import javafx.scene.paint.Color;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -146,12 +151,38 @@ public class Controller {
     @FXML
     protected void onStatistics5BtnClk()
     {
-        //переход на окно статистики для 5 варианта
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("Statistics5.fxml"));
+            Parent root = loader.load();
+            Statistics5Controller controller = loader.getController();
+            controller.setDataStore(dataStore5);
+
+            Stage stage = new Stage();
+            stage.setTitle("Статистика — Вариант 5");
+            stage.setScene(new Scene(root));
+            stage.setOnHidden(e -> controller.cleanup());
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
     @FXML
     protected void onStatistics23BtnClk()
     {
-        //переход на окно статистики для 23 варианта
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("Statistics23.fxml"));
+            Parent root = loader.load();
+            Statistics23Controller controller = loader.getController();
+            controller.setDataStore(dataStore23);
+
+            Stage stage = new Stage();
+            stage.setTitle("Статистика — Вариант 23");
+            stage.setScene(new Scene(root));
+            stage.setOnHidden(e -> controller.cleanup());
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 

@@ -4,5 +4,5 @@ import java.util.List;
 
 public interface IStatisticsCalculable
 {
-    Double statCalculate(List<Integer> data);
+    Double statCalculate();
 }

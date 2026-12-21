@@ -1,14 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.example.conveyer_.Statistics5Controller"
-            prefHeight="400.0" prefWidth="600.0">
+<VBox prefHeight="340.0" prefWidth="420.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.conveyer_.Statistics5Controller">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
 
-</AnchorPane>
+    <Label text="Статистика входных данных (Вариант 5)">
+        <font>
+            <Font name="System Bold" size="16.0" />
+        </font>
+    </Label>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label prefWidth="200.0" text="Среднее значение:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="meanTxtField" editable="false" prefWidth="160.0">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </TextField>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label prefWidth="200.0" text="Стандартное отклонение:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="stdTxtField" editable="false" prefWidth="160.0">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </TextField>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label prefWidth="200.0" text="Медиана:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="medianTxtField" editable="false" prefWidth="160.0">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </TextField>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label prefWidth="200.0" text="Количество элементов:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="countTxtField" editable="false" prefWidth="160.0">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </TextField>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label prefWidth="200.0" text="Мин / Макс:">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+        <TextField fx:id="minMaxTxtField" editable="false" prefWidth="160.0">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </TextField>
+    </HBox>
+
+    <Button onAction="#onCloseBtnClk" text="Закрыть">
+        <font>
+            <Font size="14.0" />
+        </font>
+        <VBox.margin>
+            <Insets top="8.0" />
+        </VBox.margin>
+    </Button>
+</VBox>
