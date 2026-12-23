@@ -146,7 +146,7 @@ public class Controller {
         String resultStr = variant5Executer.ProcessPipeline();
         result5TxtField.setText(resultStr);
         List<Integer> resultList = variant5Executer.ProcessVariant();
-        dataStore23.setResult(resultList);
+        dataStore5.setResult(resultList);
     }
     @FXML
     protected void onStatistics5BtnClk()

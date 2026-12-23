@@ -1,17 +1,24 @@
 package com.example.conveyer_;
 
+import com.example.conveyer_.core.DisplayerModule.DiagramDisplayer;
+import com.example.conveyer_.core.DisplayerModule.TableDisplayer;
 import com.example.conveyer_.core.IStatisticsModule.MeanCalculator;
 import com.example.conveyer_.core.IStatisticsModule.MedianCalculator;
 import com.example.conveyer_.core.IStatisticsModule.STDCalculator;
+import com.example.conveyer_.core.ObserverModule.Observer;
 import com.example.conveyer_.core.ObserverModule.Subject;
 import javafx.fxml.FXML;
+import javafx.scene.chart.BarChart;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
-public class Statistics23Controller {
+public class Statistics23Controller implements Observer{
     @FXML
     private TextField meanTxtField;
     @FXML
@@ -22,17 +29,48 @@ public class Statistics23Controller {
     private TextField countTxtField;
     @FXML
     private TextField minMaxTxtField;
+    @FXML
+    private TableView<Map.Entry<Integer, Integer>> frequencyTable;
+    @FXML
+    private BarChart<String, Number> frequencyChart;
+    @FXML
+    private Label resultLabel;
 
+    private TableDisplayer tableDisplayer;
+    private DiagramDisplayer diagramDisplayer;
     private Subject dataStore;
     private MeanCalculator meanCalculator;
     private STDCalculator stdCalculator;
     private MedianCalculator medianCalculator;
 
     public void setDataStore(Subject dataStore) {
+        cleanup();
         this.dataStore = dataStore;
         this.meanCalculator = new MeanCalculator(dataStore);
         this.stdCalculator = new STDCalculator(dataStore);
         this.medianCalculator = new MedianCalculator(dataStore);
+        tableDisplayer = new TableDisplayer(dataStore, frequencyTable);
+        diagramDisplayer = new DiagramDisplayer(dataStore, frequencyChart, resultLabel);
+        dataStore.registerObserver(this);
+        frequencyChart.visibleProperty().bind(frequencyTable.visibleProperty().not());
+        onDiagramBtnClk();
+        updateStatistics();
+    }
+
+    @FXML
+    protected void onTableBtnClk() {
+        frequencyTable.setVisible(true);
+        tableDisplayer.display();
+    }
+
+    @FXML
+    protected void onDiagramBtnClk() {
+        frequencyTable.setVisible(false);
+        diagramDisplayer.display();
+    }
+
+    @Override
+    public void update() {
         updateStatistics();
     }
 
